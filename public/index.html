@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Chat System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-gray-100 h-screen font-sans">
+
+    <div id="screen-login" class="h-full flex flex-col items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-lg shadow-lg max-w-sm w-full text-center">
+            <h1 class="text-2xl font-bold mb-6 text-blue-600">Support Chat</h1>
+
+            <button id="btn-guest"
+                class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 rounded mb-4 transition">
+                👋 Chat as Guest
+            </button>
+
+            <div class="relative flex py-2 items-center">
+                <div class="flex-grow border-t border-gray-300"></div>
+                <span class="flex-shrink mx-4 text-gray-400 text-sm">Or Admin Login</span>
+                <div class="flex-grow border-t border-gray-300"></div>
+            </div>
+
+            <form id="form-admin" class="mt-4 text-left">
+                <div class="mb-2">
+                    <input type="text" id="admin-user" placeholder="Username" class="w-full border p-2 rounded text-sm">
+                </div>
+                <div class="mb-4">
+                    <input type="password" id="admin-pass" placeholder="Password"
+                        class="w-full border p-2 rounded text-sm">
+                </div>
+                <button type="submit"
+                    class="w-full bg-gray-800 hover:bg-gray-900 text-white font-bold py-2 rounded transition">
+                    🔒 Admin Login
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="screen-user" class="hidden h-full flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white rounded-lg shadow-lg overflow-hidden h-[500px] flex flex-col">
+            <div class="bg-blue-600 p-4 text-white flex justify-between items-center">
+                <div>
+                    <h2 class="font-bold">Customer Support</h2>
+                    <p class="text-xs opacity-80" id="user-id-display">Connecting...</p>
+                </div>
+                <button onclick="logout()" class="text-xs bg-red-500 px-2 py-1 rounded">Exit</button>
+            </div>
+
+            <div id="user-chat-box" class="flex-1 overflow-y-auto p-4 bg-gray-50 flex flex-col gap-2">
+            </div>
+
+            <form id="user-form" class="p-3 bg-white border-t flex gap-2">
+                <input type="text" id="user-input" class="flex-1 border p-2 rounded" placeholder="Ask for help..."
+                    required autocomplete="off">
+                <button type="submit" class="bg-blue-600 text-white px-4 rounded font-bold">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="screen-admin" class="hidden h-full flex flex-col">
+        <div class="bg-gray-900 text-white p-3 flex justify-between items-center shadow-md z-10">
+            <h1 class="font-bold text-lg">🔧 Admin Dashboard</h1>
+            <div class="flex items-center gap-4">
+                <span id="admin-status" class="text-xs bg-green-500 px-2 py-1 rounded">Online</span>
+                <button onclick="logout()" class="text-xs bg-red-600 px-3 py-1 rounded hover:bg-red-700">Logout</button>
+            </div>
+        </div>
+
+        <div class="flex flex-1 overflow-hidden">
+            <div class="w-1/3 max-w-xs bg-gray-800 text-white border-r border-gray-700 flex flex-col">
+                <div class="p-3 border-b border-gray-700 bg-gray-800">
+                    <h3 class="text-xs font-bold uppercase text-gray-400">Active Rooms</h3>
+                </div>
+                <div id="room-list" class="flex-1 overflow-y-auto p-2 space-y-1">
+                    <p class="text-gray-500 text-sm text-center mt-4">Waiting for users...</p>
+                </div>
+                <button id="btn-refresh-rooms" class="p-2 bg-gray-700 hover:bg-gray-600 text-sm">🔄 Refresh
+                    List</button>
+            </div>
+
+            <div class="flex-1 flex flex-col bg-gray-100 relative">
+                <div id="admin-chat-placeholder"
+                    class="absolute inset-0 flex items-center justify-center text-gray-400">
+                    Select a room to start chatting
+                </div>
+
+                <div id="admin-chat-container" class="hidden flex flex-col h-full">
+                    <div class="bg-white p-3 border-b shadow-sm flex justify-between">
+                        <span id="current-room-id" class="font-bold text-gray-700">Room: ...</span>
+                    </div>
+
+                    <div id="admin-chat-box" class="flex-1 overflow-y-auto p-4 flex flex-col gap-2"></div>
+
+                    <form id="admin-form" class="p-3 bg-white border-t flex gap-2">
+                        <input type="text" id="admin-input" class="flex-1 border p-2 rounded"
+                            placeholder="Reply to user..." required autocomplete="off">
+                        <button type="submit" class="bg-gray-900 text-white px-4 rounded font-bold">Send</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/socket.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
